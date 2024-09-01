@@ -26,7 +26,7 @@ cat <<EOF >> README.md
 
 1. The Git DAG:
   - a)  Inspect the DAG. Can you identify the existing branches and tags? How many merge commits are there?
-  - b)  Compare commits \`4058c7a\` and \`0a5bdb1\`. How do they differ?
+  - b)  Compare the last commit in branch \`undo\` with the parent of the last commit in branch \`update_maintainers\`. How do they differ?
 2. Merges
   - a) Do a \`git diff\` of branches \`main\` and \`update_maintainers\` and verify that they differ in two lines.
   - b) Now merge \`update_maintainers\` into \`main\`. Can you explain why there is a conflict in one of the lines, but not the other?
