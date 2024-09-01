@@ -28,16 +28,16 @@ cat <<EOF >> README.md
   - a)  Inspect the DAG. Can you identify the existing branches and tags? How many merge commits are there?
   - b)  Compare the last commit in branch \`undo\` with the parent of the last commit in branch \`update_maintainers\`. How do they differ?
 2. Merges
-  - a) Do a \`git diff\` of branches \`main\` and \`update_maintainers\` and verify that they differ in two lines.
+  - a) Do a \`git diff\` of branches \`main\` and \`update_maintainers\` and verify that the \`package.py\` file differs by two lines.
   - b) Now merge \`update_maintainers\` into \`main\`. Can you explain why there is a conflict in one of the lines, but not the other?
-  - c) Resolve the conflict and finish the merge.
-  - d) Will merging branch \`undo\` into branch \`main\` be a fast-forward merge or not?
+  - c) Resolve the conflict keeping the version from \`main\` and finish the merge.
+  - d) By only looking at the DAG, can you tell if merging branch \`undo\` into branch \`main\` will be a fast-forward merge?
 EOF
 git commit README.md -m "Add exercises to README."
 cat <<EOF >> README.md
 3. Rebases
   - a) Rebase branch \`undo\` onto \`main\`. Verify that after the rebase it is possible to fast-forward merge \`undo\` into \`main\`.
-  - b) Rebase branch  from \`update_maintainers\` onto \`main\`. What happens if you don't specify \`update_maintainers\` when doing the rebase?
+  - b) Rebase branch  \`change_version\` from \`update_maintainers\` onto \`main\`. What happens if you don't specify \`update_maintainers\` when doing the rebase?
 4. Fixing mistakes
   - a) The changes from the last commit in branch \`mistake\` are wrong (version should be \`1.0.0\`, not \`1.1.0\`). Try to fix the error using:
     - \`git restore\`
